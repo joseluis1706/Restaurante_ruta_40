@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" routerLink="/">
+            <img src="assets/img/logo.png" height="40" class="me-2">
+            La Ruta 40
+        </a>
+
+
+        <div>
+            <a routerLink="/menu" class="btn btn-outline-light me-2">
+                Menú
+            </a>
+
+            <a routerLink="/contacto" class="btn btn-outline-light me-2">
+                Contacto
+            </a>
+
+            <a routerLink="/carrito" class="btn btn-outline-warning position-relative">
+                🛒
+                <span *ngIf="carrito.cantidadTotal() > 0" class="badge rounded-pill bg-danger badge-cart">
+                    {{ carrito.cantidadTotal() }}
+                </span>
+            </a>
+
+        </div>
+    </div>
+</nav>

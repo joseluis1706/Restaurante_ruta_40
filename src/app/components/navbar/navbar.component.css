@@ -1,0 +1,10 @@
+.navbar-custom {
+    background-color: #1a1a1a;
+}
+
+.badge-cart {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    font-size: 0.7rem;
+}

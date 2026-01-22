@@ -1,0 +1,38 @@
+.pedido-item {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pedido-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.pedido-info {
+    flex: 1;
+}
+
+.precio {
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+.cantidad-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.cantidad {
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
+}

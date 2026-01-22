@@ -1,0 +1,57 @@
+import { Component } from '@angular/core';
+import { CarritoService } from '../../services/carrito.service';
+import { CommonModule, DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-carrito',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './carrito.component.html',
+  styleUrls: ['./carrito.component.css']
+})
+export class CarritoComponent {
+
+  nombre = '';
+  direccion = '';
+  tipoPedido = 'Domicilio';
+  formaPago = '';
+  comentario = '';
+  pedidoEnviado = false;
+  //carrito: any;
+
+  constructor(public carrito: CarritoService) { }
+
+  formularioValido(): boolean {
+    return (
+      this.nombre.trim() !== '' &&
+      this.direccion.trim() !== '' &&
+      this.formaPago !== '' &&
+      this.carrito.obtenerCarrito().length > 0
+    );
+  }
+
+  enviarPedido() {
+    this.carrito.enviarWhatsApp(
+      this.nombre,
+      this.tipoPedido,
+      this.direccion,
+      this.formaPago,
+      this.comentario
+    );
+
+    this.carrito.vaciarCarrito();
+    this.pedidoEnviado = true;
+
+    // limpiar formulario
+    this.nombre = '';
+    this.direccion = '';
+    this.formaPago = '';
+    this.comentario = '';
+  }
+
+  aceptarConfirmacion() {
+    this.pedidoEnviado = false;
+  }
+  
+}

@@ -1,0 +1,89 @@
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">🛒 Tu Pedido</h2>
+
+    <!-- CARRITO VACÍO -->
+    <div *ngIf="carrito.obtenerCarrito().length === 0" class="alert alert-info">
+        Tu carrito está vacío
+    </div>
+
+    <!-- LISTA PRODUCTOS -->
+    <div *ngFor="let p of carrito.obtenerCarrito()" class="pedido-item mb-3">
+
+        <img [src]="'assets/img/' + p.imagen" class="pedido-img" alt="{{ p.nombre }}">
+
+        <div class="pedido-info">
+            <h5>{{ p.nombre }}</h5>
+            <p>Cantidad: {{ p.cantidad }}</p>
+            <div class="cantidad-control">
+                <button class="btn btn-outline-secondary btn-sm" (click)="carrito.disminuirCantidad(p.id)">
+                    ➖
+                </button>
+            
+                <span class="cantidad">{{ p.cantidad }}</span>
+            
+                <button class="btn btn-outline-secondary btn-sm" (click)="carrito.incrementarCantidad(p.id)">
+                    ➕
+                </button>
+            </div>
+
+            <p class="precio">
+                ${{ p.precio * p.cantidad! | number }}
+            </p>
+        </div>
+
+        <!-- ELIMINAR -->
+        <button class="btn btn-outline-danger btn-sm" (click)="carrito.eliminarProducto(p.id)">
+            ❌
+        </button>
+
+    </div>
+
+    <!-- TOTAL -->
+    <div *ngIf="carrito.obtenerCarrito().length > 0" class="mt-4">
+
+        <h4>Total: ${{ carrito.total() | number }}</h4>
+
+        <hr>   
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="mt-4" *ngIf="carrito.obtenerCarrito().length > 0">
+    
+        <h5 class="fw-bold mb-3">📝 Datos del pedido</h5>
+    
+        <input type="text" class="form-control mb-2" placeholder="Nombre del cliente *" [(ngModel)]="nombre">
+    
+        <select class="form-select mb-2" [(ngModel)]="tipoPedido">
+            <option>Domicilio</option>
+            <option>Para recoger</option>
+        </select>
+    
+        <input type="text" class="form-control mb-2" placeholder="Dirección *" [(ngModel)]="direccion">
+    
+        <select class="form-select mb-2" [(ngModel)]="formaPago">
+            <option value="">Forma de pago *</option>
+            <option value="Nequi">Nequi</option>
+            <option value="Contra entrega">Contra entrega</option>
+        </select>
+    
+        <textarea class="form-control mb-3" placeholder="Comentarios (opcional)" [(ngModel)]="comentario">
+              </textarea>
+    
+        <button class="btn btn-success w-100" [disabled]="!formularioValido()" (click)="enviarPedido()">
+            Enviar pedido por WhatsApp
+        </button>
+    
+        <small class="text-muted d-block mt-2">
+            * Todos los campos marcados son obligatorios
+        </small>
+    </div>
+    <div *ngIf="pedidoEnviado" class="alert alert-success text-center mt-4">
+        <h5>✅ Pedido enviado</h5>
+        <p>Gracias por tu compra. Nos comunicaremos contigo pronto.</p>
+    
+        <button class="btn btn-success mt-2" (click)="aceptarConfirmacion()">
+            Aceptar
+        </button>
+    </div>
+
+</div>

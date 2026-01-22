@@ -1,1 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+    --color-principal: #b30000;
+    --color-oscuro: #1a1a1a;
+    --color-claro: #ffffff;
+    --color-gris: #f5f5f5;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--color-gris);
+}
+
+.btn-danger {
+    background-color: var(--color-principal);
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #8f0000;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    font-weight: bold;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-icon {
+    width: 28px;
+    height: 28px;
+}
