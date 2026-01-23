@@ -5,8 +5,21 @@ import { Producto } from '../models/producto';
   providedIn: 'root'
 })
 export class CarritoService {
-  agregar(arg0: { cantidad: number; id: number; nombre: string; precio: number; seleccionado: boolean; }) {
+/*   agregar(arg0: { cantidad: number; id: number; nombre: string; precio: number; seleccionado: boolean; }) {
     throw new Error('Method not implemented.');
+  } */
+
+
+  agregar(producto: any) {
+    const existe = this.carrito.find(p => p.id === producto.id);
+
+    if (existe) {
+      existe.cantidad += producto.cantidad;
+    } else {
+      this.carrito.push(producto);
+    }
+
+    this.guardar();
   }
 
   private carrito: Producto[] = [];
@@ -19,7 +32,7 @@ export class CarritoService {
     return this.carrito;
   }
 
-  agregarProducto(producto: Producto) {
+  /* agregarProducto(producto: Producto) {
     const item = this.carrito.find(p => p.id === producto.id);
 
     if (item) {
@@ -29,7 +42,7 @@ export class CarritoService {
     }
 
     this.guardar();
-  }
+  } */
 
   eliminarProducto(id: number) {
     this.carrito = this.carrito.filter(p => p.id !== id);

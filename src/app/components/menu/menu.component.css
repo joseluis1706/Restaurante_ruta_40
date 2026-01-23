@@ -14,6 +14,12 @@
     object-fit: cover;
 }
 
+.menu-img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
 .card-title {
     font-weight: 600;
 }
@@ -22,4 +28,35 @@
     font-size: 1.3rem;
     font-weight: bold;
     color: var(--color-principal);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dotted #ccc;
+}
+
+.menu-item input {
+    margin-right: 10px;
+}
+
+.nombre {
+    flex: 1;
+}
+
+.precio {
+    font-weight: bold;
+}
+
+.categoria {
+    color: #d4a017;
+    font-weight: bold;
+}
+
+.cantidad-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
 }

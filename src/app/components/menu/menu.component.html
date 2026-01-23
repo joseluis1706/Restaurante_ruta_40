@@ -3,13 +3,87 @@
         🍗 Nuestro Menú
     </h2>
 
-    <div class="row g-4">
+    <h3 class="mb-3 fw-bold">🔥 Recomendados</h3>
+    
+    <div class="row">
+        <div class="col-md-4" *ngFor="let p of destacados">
+            <div class="card shadow-sm">
+                <img [src]="'assets/img/' + p.imagen" class="card-img-top menu-img" alt="{{ p.nombre }}">
+    
+                <div class="card-body text-center">
+                    <h5>{{ p.nombre }}</h5>
+                    
+                    <p class="fw-bold">${{ p.precio | number }}</p>
+    
+                    <!-- <button class="btn btn-danger w-100" (click)="agregar(p)">
+                        Agregar
+                    </button> -->
+                </div>                
+            </div>            
+        </div>
+        
+    </div>
+
+    <div class="menu-list mt-5">
+
+        <h4 class="categoria">🍗 Carnes asadas</h4>
+        
+        <div class="menu-item" *ngFor="let p of carnes_asadas">
+            <input type="checkbox" [(ngModel)]="p.seleccionado">
+            <span class="nombre">{{ p.nombre }}</span>
+            <div class="cantidad-control">
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad - 1"
+                    [disabled]="p.cantidad === 1">➖</button>
+                <span>{{ p.cantidad }}</span>
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad + 1">➕</button>
+            </div>
+            <span class="precio">${{ p.precio | number }}</span>
+        </div>
+    
+        <h4 class="categoria">🍗 Picadas</h4>
+    
+        <div class="menu-item" *ngFor="let p of picadas">
+            <input type="checkbox" [(ngModel)]="p.seleccionado">    
+            <span class="nombre">{{ p.nombre }}</span>
+            <div class="cantidad-control">
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad - 1" [disabled]="p.cantidad === 1">➖</button>
+                <span>{{ p.cantidad }}</span>
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad + 1">➕</button>
+            </div>
+            <span class="precio">${{ p.precio | number }}</span>
+        </div>
+    
+        <h4 class="categoria mt-4">🍔 Hamburguesas</h4>
+    
+        <div class="menu-item" *ngFor="let p of hamburguesas">
+            <input type="checkbox" [(ngModel)]="p.seleccionado">
+            <span class="nombre">{{ p.nombre }}</span>
+            <div class="cantidad-control">
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad - 1" [disabled]="p.cantidad === 1">
+                    ➖ 
+                </button>                
+                <span>{{ p.cantidad }}</span>                
+                <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad + 1">
+                    ➕
+                </button>
+            </div>
+            <span class="precio">${{ p.precio | number }}</span>
+        </div>
+    
+    </div>
+
+    <button class="btn btn-success w-100 mt-4" (click)="agregarSeleccionados()">
+        Agregar seleccionados
+    </button>
+
+
+    <!-- <div class="row g-4">
         <div class="col-lg-4 col-md-6" *ngFor="let p of productos">
 
             <div class="card menu-card h-100 shadow-sm">
-
+ -->
                 <!-- FOTO -->
-                <img [src]="'assets/img/' + p.imagen" class="card-img-top" alt="{{ p.nombre }}">
+               <!--  <img [src]="'assets/img/' + p.imagen" class="card-img-top" alt="{{ p.nombre }}">
 
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{ p.nombre }}</h5>
@@ -20,22 +94,22 @@
 
                     <p class="precio mt-auto">
                         ${{ p.precio | number }}
-                    </p>
+                    </p> -->
 
                     <!-- CANTIDAD -->
-                    <div class="d-flex align-items-center my-2">
+                   <!--  <div class="d-flex align-items-center my-2">
                         <label class="me-2 fw-bold">Cantidad</label>
                         <input type="number" class="form-control" min="1" [(ngModel)]="p.cantidad"
                             style="max-width: 90px;">
-                    </div>
+                    </div> -->
 
                     <!-- BOTÓN -->
-                    <button class="btn btn-danger w-100 mt-2" (click)="agregar(p)">
+                   <!--  <button class="btn btn-danger w-100 mt-2" (click)="agregar(p)">
                         🛒 Agregar
                     </button>
                 </div>
 
             </div>
         </div>
-    </div>
+    </div> -->
 </div>

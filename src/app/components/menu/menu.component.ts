@@ -12,7 +12,33 @@ import { CarritoService } from '../../services/carrito.service';
 })
 export class MenuComponent {
 
-  productos = [
+  constructor(private carrito: CarritoService) { }
+
+  destacados = [
+    { id: 1, nombre: 'Picada Ranchera', precio: 37000, imagen: 'plato4.jpg' },
+    { id: 2, nombre: 'Hamburguesa Especial', precio: 16000, imagen: 'plato2.jpg' },
+    { id: 3, nombre: 'Chuzo Especial', precio: 17000, imagen: 'plato3.jpg' }
+  ];
+
+  carnes_asadas = [
+    { id: 1, nombre: 'Carne asada', categoria: 'carnes_asadas', cantidad: 1, precio: 22000, seleccionado: false },
+    { id: 2, nombre: 'pollo asado', categoria: 'carnes_asadas', cantidad: 1, precio: 47000, seleccionado: false }
+  ];
+
+  picadas = [
+    { id: 1, nombre: 'Picada personal', categoria: 'picadas', cantidad: 1, precio: 22000, seleccionado: false },
+    { id: 2, nombre: 'Picada familiar', categoria: 'picadas', cantidad: 1, precio: 47000, seleccionado: false }
+  ];
+
+  hamburguesas = [
+    { id: 1, nombre: 'Hamburguesa carne', categoria: 'hamburguesas', cantidad: 1, precio: 13000, seleccionado: false },
+    { id: 2, nombre: 'Hamburguesa mixta', categoria: 'hamburguesas', cantidad: 1, precio: 16000, seleccionado: false }
+  ];
+
+
+
+
+  /* productos = [
     {
       id: 1,
       nombre: 'Pollo Asado Entero',
@@ -37,12 +63,34 @@ export class MenuComponent {
       imagen: 'plato3.jpg',
       cantidad: 1
     }
-  ];
+  ]; */
 
-  constructor(private carrito: CarritoService) { }
 
-  agregar(p: any) {
-    this.carrito.agregarConCantidad(p, p.cantidad);
-    p.cantidad = 1; // reset
+
+  /* agregar(p: any) {
+    this.carrito.agregar({
+      id: `${p.categoria}-${p.id}`,
+    });
+  } */
+
+
+  agregarSeleccionados() {
+    const seleccionados = [
+      ...this.carnes_asadas,
+      ...this.picadas,
+      ...this.hamburguesas
+    ].filter(p => p.seleccionado);
+
+    seleccionados.forEach(p => {
+      this.carrito.agregar({
+        id: `${p.categoria}-${p.id}`,
+        nombre: p.nombre,
+        precio: p.precio,
+        cantidad: p.cantidad
+      });
+
+      p.seleccionado = false;
+      p.cantidad = 1;
+    });
   }
 }
