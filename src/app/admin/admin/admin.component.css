@@ -1,0 +1,16 @@
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+button {
+    border-radius: 20px;
+}

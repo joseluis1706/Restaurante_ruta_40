@@ -1,0 +1,15 @@
+<div class="container mt-5" style="max-width: 400px">
+    <h3 class="text-center mb-4">🔐 Acceso Administrador</h3>
+
+    <input class="form-control mb-2" placeholder="Usuario" [(ngModel)]="user">
+
+    <input class="form-control mb-3" type="password" placeholder="Contraseña" [(ngModel)]="pass">
+
+    <button class="btn btn-dark w-100" (click)="ingresar()">
+        Ingresar
+    </button>
+
+    <div *ngIf="error" class="alert alert-danger mt-3">
+        Credenciales incorrectas
+    </div>
+</div>
