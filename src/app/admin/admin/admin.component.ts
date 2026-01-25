@@ -41,6 +41,7 @@ throw new Error('Method not implemented.');
   ngOnInit() {
     this.cargar();
     this.categorias = this.categoriasService.getAll();
+    this.ordenarPorNombre();
   }
 
   cargar() {
@@ -99,5 +100,27 @@ throw new Error('Method not implemented.');
     this.categoriasService.remove(cat);
     this.categorias = this.categoriasService.getAll();
   }
+
+  capitalizarTitulo(texto: string): string {
+    const ignorar = ['de', 'y', 'la', 'el', 'los', 'las', 'en', 'con', 'para'];
+
+    return texto
+      .toLowerCase()
+      .split(' ')
+      .map((palabra, index) => {
+        if (index !== 0 && ignorar.includes(palabra)) {
+          return palabra;
+        }
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+      })
+      .join(' ');
+  }
+
+  ordenarPorNombre() {
+    this.productos.sort((a, b) =>
+      a.categoria.localeCompare(b.categoria, 'es', { sensitivity: 'base' })
+    );
+  }
+
 
 }

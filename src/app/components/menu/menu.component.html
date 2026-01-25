@@ -46,39 +46,38 @@
 
     <!-- 📋 LISTADO POR CATEGORÍA -->
     <div class="menu-list mt-5">
-
+    
         <ng-container *ngFor="let cat of categorias">
-
-            <!-- Ocultar destacados aquí -->
+    
             <ng-container *ngIf="cat !== 'destacados' && productosPorCategoria[cat]?.length">
-
+    
                 <h4 class="categoria mt-4 text-capitalize">
                     {{ cat.replace('_', ' ') }}
                 </h4>
-
-                <div class="menu-item" *ngFor="let p of productosPorCategoria[cat]">
-
-                    <input type="checkbox" [(ngModel)]="p.seleccionado">
-
-                    <span class="nombre">{{ p.nombre }}</span>
-
-                    <div class="cantidad-control">
-                        <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad - 1"
-                            [disabled]="p.cantidad === 1">
-                            ➖
-                        </button>
-
-                        <span>{{ p.cantidad }}</span>
-
-                        <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad + 1">
-                            ➕
-                        </button>
+    
+                <!-- GRID SOLO PARA ESTA CATEGORÍA -->
+                <div class="menu-grid">
+    
+                    <div class="menu-item" *ngFor="let p of productosPorCategoria[cat]">
+    
+                        <input type="checkbox" [(ngModel)]="p.seleccionado">
+    
+                        <span class="nombre">{{ capitalizarTitulo(p.nombre) }} </span>
+    
+                        <div class="cantidad-control">
+                            <button (click)="p.cantidad - 1" [disabled]="p.cantidad === 1">➖</button>
+                            <span>{{ p.cantidad }}</span>
+                            <button (click)="p.cantidad + 1">➕</button>
+                        </div>
+    
+                        <span class="precio">
+                            ${{ p.precio | number }}
+                        </span>
+    
                     </div>
-
-                    <span class="precio autosize">
-                        ${{ p.precio | number }}
-                    </span>
+    
                 </div>
+    
             </ng-container>
         </ng-container>
     </div>

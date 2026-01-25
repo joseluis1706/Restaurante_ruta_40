@@ -8,3 +8,10 @@
     right: -8px;
     font-size: 0.7rem;
 }
+
+.menu-sticky {
+    position: sticky;
+    top: 0px;
+    /* ajusta según la altura del navbar */
+    z-index: 100;
+}

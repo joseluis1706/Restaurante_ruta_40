@@ -119,7 +119,7 @@
 
                 <tbody>
                     <tr *ngFor="let p of productos">
-                        <td>{{ p.nombre }}</td>
+                        <td>{{ capitalizarTitulo(p.nombre) }}</td>
                         <td class="text-capitalize">{{ p.categoria }}</td>
                         <td>${{ p.precio | number }}</td>
                         <td>

@@ -28,6 +28,10 @@ export class MenuComponent implements OnInit {
 
   ngOnInit(): void {
     this.cargarMenu();
+    this.categorias = this.categorias
+      .slice()
+      .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+
   }
 
   // 🔹 Cargar categorías y productos
@@ -80,5 +84,21 @@ export class MenuComponent implements OnInit {
       p.cantidad = 1;
     });
   }
+
+  capitalizarTitulo(texto: string): string {
+    const ignorar = ['de', 'y', 'la', 'el', 'los', 'las', 'en', 'con', 'para'];
+
+    return texto
+      .toLowerCase()
+      .split(' ')
+      .map((palabra, index) => {
+        if (index !== 0 && ignorar.includes(palabra)) {
+          return palabra;
+        }
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+      })
+      .join(' ');
+  }
+
 
 }

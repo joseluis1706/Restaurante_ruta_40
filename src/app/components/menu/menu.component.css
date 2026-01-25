@@ -52,6 +52,7 @@
 .categoria {
     color: #d4a017;
     font-weight: bold;
+    text-align: center
 }
 
 .cantidad-control {
@@ -59,4 +60,47 @@
     align-items: center;
     gap: 8px;
     margin-top: 6px;
+}
+
+.menu-item {
+    background: #fff;
+    border-radius: 10px;
+}
+
+.categoria {
+    color: #e0a800;
+    font-weight: bold;
+}
+
+.cantidad-control button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+}
+
+.precio {
+    min-width: 90px;
+    text-align: right;
+}
+
+.menu-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
 }
