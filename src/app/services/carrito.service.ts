@@ -96,7 +96,7 @@ export class CarritoService {
     mensaje += `💳 Pago: ${formaPago}%0A%0A`;
 
     this.carrito.forEach(p => {
-      mensaje += `🍗 ${p.nombre} x${p.cantidad} - $${p.precio * p.cantidad!}%0A`;
+      mensaje += `🍗 ${this.capitalizarTitulo(p.nombre) } x${p.cantidad} - $${p.precio * p.cantidad!}%0A`;
     });
 
     mensaje += `%0A💰 Total: $${this.total()}%0A`;
@@ -130,6 +130,21 @@ export class CarritoService {
   vaciarCarrito() {
     this.carrito = [];
     localStorage.removeItem('carrito');
+  }
+
+  capitalizarTitulo(texto: string): string {
+    const ignorar = ['de', 'y', 'la', 'el', 'los', 'las', 'en', 'con', 'para'];
+
+    return texto
+      .toLowerCase()
+      .split(' ')
+      .map((palabra, index) => {
+        if (index !== 0 && ignorar.includes(palabra)) {
+          return palabra;
+        }
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+      })
+      .join(' ');
   }
 
 }

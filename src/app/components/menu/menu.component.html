@@ -16,7 +16,7 @@
                     <img [src]="'assets/img/' + p.imagen" class="card-img-top menu-img" alt="{{ p.nombre }}">
 
                     <div class="card-body text-center">
-                        <h5>{{ p.nombre }}</h5>
+                        <h5>{{ capitalizarTitulo(p.nombre) }}</h5>
 
                         <div class="cantidad-control align-items-center justify-content-center my-3 d-flex gap-2">
                             <button class="btn btn-outline-secondary btn-sm" (click)="p.cantidad = p.cantidad - 1"
@@ -52,22 +52,22 @@
             <ng-container *ngIf="cat !== 'destacados' && productosPorCategoria[cat]?.length">
     
                 <h4 class="categoria mt-4 text-capitalize">
-                    {{ cat.replace('_', ' ') }}
+                    {{ iconosCategoria[cat] }} {{ cat.replace('_', ' ') }}
                 </h4>
     
                 <!-- GRID SOLO PARA ESTA CATEGORÍA -->
-                <div class="menu-grid">
+                <div class="menu-grid menu-container">
     
                     <div class="menu-item" *ngFor="let p of productosPorCategoria[cat]">
     
                         <input type="checkbox" [(ngModel)]="p.seleccionado">
     
-                        <span class="nombre">{{ capitalizarTitulo(p.nombre) }} </span>
+                        <span class="nombre">{{ iconosCategoria[cat] }} {{ capitalizarTitulo(p.nombre) }}</span>
     
                         <div class="cantidad-control">
-                            <button (click)="p.cantidad - 1" [disabled]="p.cantidad === 1">➖</button>
+                            <button (click)="p.cantidad = p.cantidad - 1" [disabled]="p.cantidad === 1">➖</button>
                             <span>{{ p.cantidad }}</span>
-                            <button (click)="p.cantidad + 1">➕</button>
+                            <button (click)="p.cantidad = p.cantidad + 1">➕</button>
                         </div>
     
                         <span class="precio">
@@ -83,7 +83,11 @@
     </div>
 
     <!-- BOTÓN -->
-    <button class="btn btn-success w-100 mt-4" (click)="agregarSeleccionados()">
-        Agregar seleccionados
-    </button>
+    <div class="fixed-bar">
+        <button class="btn btn-success w-100 mt-4" (click)="agregarSeleccionados()">
+            Agregar seleccionados
+        </button>
+    </div>
+
+
 </div>

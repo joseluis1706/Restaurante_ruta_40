@@ -12,7 +12,7 @@
         <!-- <img [src]="'assets/img/' + p.imagen" class="pedido-img" alt="{{ p.nombre }}"> -->
 
         <div class="pedido-info">
-            <h5>{{ p.nombre }}</h5>
+            <h5>{{ capitalizarTitulo(p.nombre)}}</h5>
             <p>Cantidad: {{ p.cantidad }}</p>
             <div class="cantidad-control">
                 <button class="btn btn-outline-secondary btn-sm" (click)="carrito.disminuirCantidad(p.id)">

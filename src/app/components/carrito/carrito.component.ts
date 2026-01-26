@@ -53,5 +53,20 @@ export class CarritoComponent {
   aceptarConfirmacion() {
     this.pedidoEnviado = false;
   }
+
+  capitalizarTitulo(texto: string): string {
+    const ignorar = ['de', 'y', 'la', 'el', 'los', 'las', 'en', 'con', 'para'];
+
+    return texto
+      .toLowerCase()
+      .split(' ')
+      .map((palabra, index) => {
+        if (index !== 0 && ignorar.includes(palabra)) {
+          return palabra;
+        }
+        return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+      })
+      .join(' ');
+  }
   
 }

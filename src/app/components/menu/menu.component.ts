@@ -15,6 +15,7 @@ import { Producto } from '../../models/producto';
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.css']
 })
+
 export class MenuComponent implements OnInit {
 
   categorias: string[] = [];
@@ -100,5 +101,16 @@ export class MenuComponent implements OnInit {
       .join(' ');
   }
 
-
+  iconosCategoria: any = {
+    picadas: '🥓',
+    hamburguesas: '🍔',
+    salchipapas: '🍟',
+    bebidas: '🥤',
+    adicionales: '🔥',
+    chuzos_desgranados: '🍢',
+    carnes_asadas: '🥩',
+    perros_calientes: '🌭',
+    mazorca_desgranada: '🌽',
+    sándwich: '🥪',
+  };
 }
