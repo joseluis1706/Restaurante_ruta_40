@@ -3,6 +3,7 @@ import { CarritoService } from '../../services/carrito.service';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+
 @Component({
   selector: 'app-carrito',
   standalone: true,

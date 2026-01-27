@@ -5,10 +5,6 @@ import { Producto } from '../models/producto';
   providedIn: 'root'
 })
 export class CarritoService {
-/*   agregar(arg0: { cantidad: number; id: number; nombre: string; precio: number; seleccionado: boolean; }) {
-    throw new Error('Method not implemented.');
-  } */
-
 
   agregar(producto: any) {
     const existe = this.carrito.find(p => p.id === producto.id);
@@ -31,18 +27,6 @@ export class CarritoService {
   obtenerCarrito() {
     return this.carrito;
   }
-
-  /* agregarProducto(producto: Producto) {
-    const item = this.carrito.find(p => p.id === producto.id);
-
-    if (item) {
-      item.cantidad!++;
-    } else {
-      this.carrito.push({ ...producto, cantidad: 1 });
-    }
-
-    this.guardar();
-  } */
 
   eliminarProducto(id: number) {
     this.carrito = this.carrito.filter(p => p.id !== id);
@@ -88,6 +72,7 @@ export class CarritoService {
     formaPago: string,
     comentario: string
   ) {
+    const telefono = '3114369043';
     let mensaje = `🛒 *Pedido - Asadero La Ruta 40*%0A%0A`;
 
     mensaje += `👤 Cliente: ${nombre}%0A`;
@@ -99,14 +84,15 @@ export class CarritoService {
       mensaje += `🍗 ${this.capitalizarTitulo(p.nombre) } x${p.cantidad} - $${p.precio * p.cantidad!}%0A`;
     });
 
-    mensaje += `%0A💰 Total: $${this.total()}%0A`;
+    mensaje += `%0A💰 Total: $${this.total()}%0A%0A`;
+    mensaje += `📲 Gracias por tu pedido 🙌`;
 
     if (comentario.trim() !== '') {
       mensaje += `%0A📝 Comentarios: ${comentario}`;
     }
 
     window.open(
-      `https://wa.me/573167585349?text=${mensaje}`,
+      `https://wa.me/${telefono}?text=${mensaje}`,
       '_blank'
     );
   }
