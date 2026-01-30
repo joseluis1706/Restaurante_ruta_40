@@ -1,25 +1,38 @@
 import { Injectable } from '@angular/core';
 import { Producto } from '../models/producto';
+import { HttpClient } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProductosService {
 
   private storageKey = 'productos_asadero';
+  private jsonUrl = 'assets/data/productos.json';
 
-  constructor() {
-    if (!localStorage.getItem(this.storageKey)) {
-      this.seedProductos();
+  constructor(private http: HttpClient) { }
+
+  // MÉTODO PRINCIPAL (MENU + ADMIN)
+  obtenerProductos(): Observable<Producto[]> {
+
+    const local = localStorage.getItem(this.storageKey);
+
+    // 1️⃣ Si existe en localStorage (ADMIN)
+    if (local && JSON.parse(local).length > 0) {
+      return of(JSON.parse(local));
     }
-  }
 
-  // 🔹 Obtener todos
-  getProductos(): Producto[] {
-    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    // 2️⃣ Fallback JSON (otros navegadores)
+    return this.http.get<Producto[]>(this.jsonUrl);
   }
 
   // 🔹 Guardar lista
   private save(productos: Producto[]) {
     localStorage.setItem(this.storageKey, JSON.stringify(productos));
+  }
+
+  // 🔹 Obtener local directo (ADMIN)
+  getProductos(): Producto[] {
+    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
   }
 
   // 🔹 Agregar
@@ -45,26 +58,8 @@ export class ProductosService {
     this.save(productos);
   }
 
-  // 🔹 Solo activos
-  getActivosPorCategoria(cat: Producto['categoria']) {
-    return this.getProductos().filter(p => p.active && p.categoria === cat);
-  }
-
-  // 🔹 Datos iniciales
-  private seedProductos() {
-    const iniciales: Producto[] = [
-      {
-        id: Date.now(),
-        nombre: 'Picada Ranchera',
-        categoria: 'destacados',
-        precio: 37000,
-        imagen: 'picada.jpg',
-        seleccionado: false,
-        cantidad: 1,
-        active: true
-      }
-    ];
-
-    this.save(iniciales);
+  // 🔹 Solo activos por categoría (MENU)
+  getActivosPorCategoria(cat: Producto['categoria'], productos: Producto[]) {
+    return productos.filter(p => p.active && p.categoria === cat);
   }
 }

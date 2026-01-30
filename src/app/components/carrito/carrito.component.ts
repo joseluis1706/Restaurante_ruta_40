@@ -19,6 +19,7 @@ export class CarritoComponent {
   formaPago = '';
   comentario = '';
   pedidoEnviado = false;
+  //telefono = '';
   //carrito: any;
 
   constructor(public carrito: CarritoService) { }

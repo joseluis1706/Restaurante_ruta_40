@@ -115,3 +115,245 @@
     border-radius: 20px;
     padding: 20px;
 }
+
+@media (max-width: 768px) {
+
+    button,
+    .btn {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .btn-agregar-fijo {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        border-radius: 0;
+        padding: 14px;
+    }
+
+    body {
+        padding-bottom: 70px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .menu-card {
+        border-radius: 14px;
+    }
+
+    .menu-card img {
+        height: 160px;
+        object-fit: cover;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* ===== MOBILE FIRST ===== */
+@media (max-width: 768px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .destacados-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .menu-img {
+        height: 140px;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 10px;
+    }
+
+    .card-body h5 {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .menu-item {
+        display: grid;
+        grid-template-columns: 30px 1fr auto;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .menu-item input[type="checkbox"] {
+        transform: scale(1.2);
+    }
+
+    .nombre {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .precio {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .cantidad-control {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .cantidad-control button {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .categoria {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: 22px;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .menu-list {
+        position: relative;
+    }
+
+    .menu-list::after {
+        content: "";
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        background: linear-gradient(to bottom,
+                rgba(0, 0, 0, 0),
+                rgba(0, 0, 0, 0.6));
+        pointer-events: none;
+    }
+
+}
+
+@keyframes popAdd {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.anim-add {
+    animation: popAdd 0.3s ease;
+}
+
+@media (max-width: 768px) {
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        background: #e4e2e2;
+    }
+
+    .card {
+        background: #e4e2e2;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .menu-card {
+        margin-bottom: 22px;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .menu-card img {
+        height: 200px;
+        margin-bottom: 16px;
+    }
+
+        .menu-container {
+            padding: 12px;
+        }
+
+}

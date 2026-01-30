@@ -4,7 +4,7 @@
         🍗 Nuestro Menú
     </h2>
 
-    <!-- ⭐ DESTACADOS -->
+    <!-- DESTACADOS -->
     <div *ngIf="productosPorCategoria['destacados']?.length">
 
         <h3 class="mb-3 fw-bold">🔥 Recomendados</h3>
@@ -84,7 +84,7 @@
 
     <!-- BOTÓN -->
     <div class="fixed-bar">
-        <button class="btn btn-success w-100 mt-4" (click)="agregarSeleccionados()">
+        <button class="btn btn-success w-100 mt-4" [disabled]="!haySeleccionados()" (click)="agregarSeleccionados()">
             Agregar seleccionados
         </button>
     </div>

@@ -53,6 +53,8 @@ throw new Error('Method not implemented.');
     this.productosService.agregar(this.nuevo);
     this.cargar();
     this.reset();
+    localStorage.setItem('productos', JSON.stringify(this.productos));
+    alert('Productos guardados ✅');
   }
 
   editar(p: Producto) {
@@ -118,9 +120,6 @@ throw new Error('Method not implemented.');
 
   ordenarPorNombre() {
     this.productos.sort((a, b) =>
-      a.categoria.localeCompare(b.categoria, 'es', { sensitivity: 'base' })
-    );
+      a.categoria.localeCompare(b.categoria, 'es', { sensitivity: 'base' })  );
   }
-
-
 }

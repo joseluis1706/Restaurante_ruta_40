@@ -5,6 +5,7 @@
         url('/assets/img/asadero.jpg');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .cta {
@@ -30,4 +31,17 @@
 .why-card h3 {
     color: var(--color-principal);
     font-weight: 600;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+    .hero {
+        height: 60vh;
+        background-size: contain;
+        background-position: center top;
+        background-color: #000;
+        /* relleno negro */
+    }
+
 }

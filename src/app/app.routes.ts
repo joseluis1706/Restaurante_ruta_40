@@ -12,7 +12,7 @@ export const routes: Routes = [
     { path: 'menu', component: MenuComponent },
     { path: 'carrito', component: CarritoComponent },
     { path: 'contacto', component: ContactoComponent },
-    { path: '', redirectTo: 'menu', pathMatch: 'full' },
+   // { path: '', redirectTo: 'menu', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
     {
         path: 'admin',
