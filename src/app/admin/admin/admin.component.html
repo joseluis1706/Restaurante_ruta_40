@@ -84,7 +84,7 @@
                 </div>
 
                 <div class="col-md-6 text-end">
-                    <button class="btn btn-success px-4" (click)="nuevo.id ? actualizar() : guardar()"
+                    <button class="btn btn-success px-4" (click)="nuevo.id ? actualizar() : guardarCambios()"
                         [disabled]="!nuevo.nombre || nuevo.precio <= 0">
                         {{ nuevo.id ? 'Actualizar' : 'Guardar' }}
                     </button>
@@ -131,7 +131,7 @@
                             <button class="btn btn-sm btn-warning me-1" (click)="editar(p)">
                                 ✏
                             </button>
-                            <button class="btn btn-sm btn-danger" (click)="eliminar(p.id)">
+                            <button class="btn btn-sm btn-danger" (click)="desactivar(p)">
                                 🗑
                             </button>
                         </td>

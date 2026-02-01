@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { CarritoService } from '../../services/carrito.service';
-import { ProductosService } from '../../services/productos.service';
-import { CategoriasService } from '../../services/categorias.service';
+import { ApiProductosService } from '../../services/api-productos.service';
 
 import { Producto } from '../../models/producto';
 
@@ -15,64 +14,62 @@ import { Producto } from '../../models/producto';
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.css']
 })
-
 export class MenuComponent implements OnInit {
 
   categorias: string[] = [];
   productosPorCategoria: { [key: string]: Producto[] } = {};
   productos: Producto[] = [];
 
-
   constructor(
     private carrito: CarritoService,
-    private productosService: ProductosService,
-    private categoriasService: CategoriasService
+    private apiProductos: ApiProductosService
   ) { }
 
-  
+  // ==============================
+  // INIT
+  // ==============================
   ngOnInit(): void {
-    this.productosService.obtenerProductos().subscribe(productos => {
-      this.categorias = [...new Set(productos.map(p => p.categoria))]
-        .sort((a, b) => a.localeCompare(b, 'es'));
+    this.cargarDesdeApi();
+  }
 
-      this.productosPorCategoria = {};
+  // ==============================
+  // CARGA PRINCIPAL
+  // ==============================
+  cargarDesdeApi(): void {
 
-      this.categorias.forEach(cat => {
-        this.productosPorCategoria[cat] =
-          this.productosService.getActivosPorCategoria(cat as any, productos)
-            .map(p => ({
-              ...p,
-              cantidad: p.cantidad || 1,
-              seleccionado: false
-            }));
-      });
+    this.apiProductos.getProductos().subscribe({
+
+      next: (data: Producto[]) => {
+        this.productos = data || [];
+
+        // cache respaldo
+        localStorage.setItem('productos_cache', JSON.stringify(this.productos));
+
+        this.procesarProductos();
+      },
+
+      error: () => {
+        // fallback local
+        const cache = localStorage.getItem('productos_cache');
+        if (cache) {
+          this.productos = JSON.parse(cache);
+          this.procesarProductos();
+        }
+      }
+
     });
   }
 
-
-  cargarProductos() {
-
-    const productosLocal = localStorage.getItem('productos');
-
-    // PRIORIDAD 1 → LOCALSTORAGE (ADMIN)
-    if (productosLocal) {
-
-      this.productos = JSON.parse(productosLocal);
-
-      this.procesarProductos();
-      return;
-
-    }
-  }
-
-  procesarProductos() {
+  // ==============================
+  // PROCESAR PRODUCTOS
+  // ==============================
+  procesarProductos(): void {
 
     this.productosPorCategoria = {};
 
-    // Solo activos
-    const productosActivos = this.productos.filter(p => p.active);
+    const activos = this.productos.filter(p => p.active);
 
-    productosActivos.forEach(p => {
+    activos.forEach(p => {
 
       if (!this.productosPorCategoria[p.categoria]) {
         this.productosPorCategoria[p.categoria] = [];
@@ -86,13 +83,13 @@ export class MenuComponent implements OnInit {
 
     });
 
-    // Generar categorías automáticamente
     this.categorias = Object.keys(this.productosPorCategoria)
       .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
-
   }
 
-  // Agregar destacados (sin checkbox)
+  // ==============================
+  // CARRITO
+  // ==============================
   agregarDestacado(p: Producto): void {
     this.carrito.agregar({
       id: `${p.categoria}-${p.id}`,
@@ -102,34 +99,39 @@ export class MenuComponent implements OnInit {
     });
   }
 
-  // Agregar seleccionados (checkbox)
   agregarSeleccionados(): void {
-    const seleccionados: Producto[] = [];
 
     Object.values(this.productosPorCategoria).forEach(lista => {
       lista.forEach(p => {
+
         if (p.seleccionado) {
-          seleccionados.push(p);
+          this.carrito.agregar({
+            id: `${p.categoria}-${p.id}`,
+            nombre: p.nombre,
+            precio: p.precio,
+            cantidad: p.cantidad || 1
+          });
+
+          // reset visual
+          p.seleccionado = false;
+          p.cantidad = 1;
         }
+
       });
     });
 
-    seleccionados.forEach(p => {
-      this.carrito.agregar({
-        id: `${p.categoria}-${p.id}`,
-        nombre: p.nombre,
-        precio: p.precio,
-        cantidad: p.cantidad || 1
-      });
-
-      // reset visual
-      p.seleccionado = false;
-      p.cantidad = 1;
-    });
   }
 
+  haySeleccionados(): boolean {
+    return Object.values(this.productosPorCategoria)
+      .some(lista => lista.some(p => p.seleccionado));
+  }
 
+  // ==============================
+  // UI HELPERS
+  // ==============================
   capitalizarTitulo(texto: string): string {
+
     const ignorar = ['de', 'y', 'la', 'el', 'los', 'las', 'en', 'con', 'para'];
 
     return texto
@@ -156,10 +158,5 @@ export class MenuComponent implements OnInit {
     mazorca_desgranada: '🌽',
     sándwich: '🥪',
   };
-
-  haySeleccionados(): boolean {
-    return Object.values(this.productosPorCategoria)
-      .some(lista => lista.some(p => p.seleccionado));
-  }
 
 }

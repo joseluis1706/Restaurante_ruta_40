@@ -72,7 +72,7 @@ export class CarritoService {
     formaPago: string,
     comentario: string
   ) {
-    const telefono = '3114369043';
+    const telefono = '3024485014';
     let mensaje = `🛒 *Pedido - Asadero La Ruta 40*%0A%0A`;
 
     mensaje += `👤 Cliente: ${nombre}%0A`;
