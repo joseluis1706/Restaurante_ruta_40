@@ -37,7 +37,7 @@
 @media (max-width: 768px) {
 
     .hero {
-        height: 60vh;
+        height: 100vh;
         background-size: contain;
         background-position: center top;
         background-color: #000;

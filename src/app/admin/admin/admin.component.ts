@@ -50,12 +50,17 @@ export class AdminComponent implements OnInit {
   // PRODUCTOS
   // =============================
   cargarProductos() {
-    this.productosService.getProductos().subscribe(data => {
-      // ⚠️ tu JSON viene como [[ ... ]]
-      this.productos = Array.isArray(data[0]) ? data[0] : data;
-      this.ordenarPorCategoria();
+    this.productosService.getProductos().subscribe({
+      next: (data) => {
+        this.productos = data;
+        this.ordenarPorCategoria();
+      },
+      error: (err) => {
+        console.error('ERROR CARGANDO PRODUCTOS', err);
+      }
     });
   }
+
 
   agregarProducto() {
     this.nuevo.id = Date.now();
