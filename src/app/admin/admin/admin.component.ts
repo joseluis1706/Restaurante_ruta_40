@@ -20,8 +20,8 @@ export class AdminComponent implements OnInit {
   productos: Producto[] = [];
   categorias: string[] = [];
   nuevaCategoria = '';
-
   nuevo: Producto = this.getProductoVacio();
+  loading = false
 
   constructor(
     private productosService: ProductosService,
@@ -50,13 +50,16 @@ export class AdminComponent implements OnInit {
   // PRODUCTOS
   // =============================
   cargarProductos() {
+    this.loading = true;
     this.productosService.getProductos().subscribe({
       next: (data) => {
         this.productos = data;
         this.ordenarPorCategoria();
+        this.loading = false;
       },
       error: (err) => {
         console.error('ERROR CARGANDO PRODUCTOS', err);
+        this.loading = false;
       }
     });
   }

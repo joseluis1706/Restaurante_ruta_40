@@ -19,6 +19,7 @@ export class MenuComponent implements OnInit {
   categorias: string[] = [];
   productosPorCategoria: { [key: string]: Producto[] } = {};
   productos: Producto[] = [];
+  loading = false;
 
   constructor(
     private carrito: CarritoService,
@@ -36,16 +37,17 @@ export class MenuComponent implements OnInit {
   // CARGA PRINCIPAL
   // ==============================
   cargarDesdeApi(): void {
+    this.loading = true;
 
     this.apiProductos.getProductos().subscribe({
 
       next: (data: Producto[]) => {
         this.productos = data || [];
-
+        this.loading = false;
         // cache respaldo
         localStorage.setItem('productos_cache', JSON.stringify(this.productos));
-
         this.procesarProductos();
+        this.loading = false;
       },
 
       error: () => {
@@ -54,6 +56,7 @@ export class MenuComponent implements OnInit {
         if (cache) {
           this.productos = JSON.parse(cache);
           this.procesarProductos();
+          this.loading = false;
         }
       }
 
